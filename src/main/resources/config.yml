@@ -1,0 +1,109 @@
+#   _____          _______ _______ _    _ _____ _____ ____   _____
+#  |  __ \        / ____|__   __| |  | |  __ \_   _/ __ \ / ____|
+#  | |  | |______| (___    | |  | |  | | |  | || || |  | | (___
+#  | |  | |______|\___ \   | |  | |  | | |  | || || |  | |\___ \
+#  | |__| |      ____) |  | |  | |__| | |__| |_| || |__| |____) |
+#  |_____/      |_____/   |_|   \____/|_____/_____\____/|_____/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# RANG-BASIERTE MAXIMALE STRAFDAUER
+# ─────────────────────────────────────────────────────────────────────────────
+# Hier kannst du für jeden Rang festlegen, wie lange er maximal bannen/muten darf.
+# Die Permission-Nodes trägst du in LuckPerms ein, z.B.:
+#   /lp group helper permission set dban.maxduration.ban.7d true
+#   /lp group moderator permission set dban.maxduration.ban.30d true
+#   /lp group admin permission set dban.maxduration.ban.permanent true
+#
+# Alternativ kannst du die Config-Methode (rank-limits) nutzen:
+#   -> Dort gibst du permission + days an.
+#   -> Wer die Permission hat, darf bis zu X Tage bannen.
+#
+# Wenn ein Spieler KEINE passende Permission hat und keine rank-limits greifen,
+# darf er NICHT permanent bestrafen und bekommt keinen Zeitwert (= kein Ban möglich).
+# Setze "dban.maxduration.ban.permanent" damit jemand permanent bestrafen darf.
+# ─────────────────────────────────────────────────────────────────────────────
+
+rank-limits:
+  ban:
+    - permission: dban.maxduration.ban.1d
+      days: 1
+    - permission: dban.maxduration.ban.7d
+      days: 7
+    - permission: dban.maxduration.ban.14d
+      days: 14
+    - permission: dban.maxduration.ban.30d
+      days: 30
+    - permission: dban.maxduration.ban.90d
+      days: 90
+  mute:
+    - permission: dban.maxduration.mute.1d
+      days: 1
+    - permission: dban.maxduration.mute.7d
+      days: 7
+    - permission: dban.maxduration.mute.14d
+      days: 14
+    - permission: dban.maxduration.mute.30d
+      days: 30
+    - permission: dban.maxduration.mute.90d
+      days: 90
+
+# ─────────────────────────────────────────────────────────────────────────────
+# BEISPIEL-SETUP FÜR LUCKPERMS:
+#
+#  Helper:     dban.maxduration.ban.7d   + dban.maxduration.mute.3d
+#  Moderator:  dban.maxduration.ban.30d  + dban.maxduration.mute.14d
+#  Sr.Mod:     dban.maxduration.ban.90d  + dban.maxduration.mute.30d
+#  Admin:      dban.maxduration.ban.permanent + dban.maxduration.mute.permanent
+# ─────────────────────────────────────────────────────────────────────────────
+
+auto-punish:
+  warns-for-ban: 5
+  ban-reason: "Zu viele Verwarnungen"
+  ban-days: 7
+
+
+messages:
+  prefix: "&#FF0000&lBAN &7| "
+
+  no_perm: "&#FF0000Du hast keine Rechte dafür!"
+  player_not_found: "&#FF0000Spieler nicht gefunden."
+  not_banned: "&#FF0000Dieser Spieler ist nicht gebannt."
+  not_muted: "&#FF0000Dieser Spieler ist nicht gemutet."
+
+  duration_too_long: "&#FF0000Du darfst maximal &e%max% &cbestrafen!"
+  no_permanent: "&#FF0000Du darfst nicht permanent bestrafen! Dein Maximum: &e%max%"
+
+  usage_kick: "&#FF0000Benutze: /kick <Spieler> <Grund>"
+  usage_ban: "&#FF0000Benutze: /ban <Spieler> [Zeit] <Grund>"
+  usage_unban: "&#FF0000Benutze: /unban <Spieler>"
+  usage_mute: "&#FF0000Benutze: /mute <Spieler> [Zeit] <Grund>"
+  usage_unmute: "&#FF0000Benutze: /unmute <Spieler>"
+
+  kick_broadcast: "&#4CFF00%player% &7wurde gekickt. Grund: &e%reason%"
+
+  ban_broadcast: "&#4CFF00%player% &7wurde &4PERMANENT gebannt&7. Grund: &e%reason%"
+  tempban_broadcast: "&#4CFF00%player% &7wurde für &e%duration% &7gebannt. Grund: &e%reason%"
+
+  mute_broadcast: "&#4CFF00%player% &7wurde &6PERMANENT gemutet&7. Grund: &e%reason%"
+  tempmute_broadcast: "&#4CFF00%player% &7wurde für &e%duration% &7gemutet. Grund: &e%reason%"
+
+  unban_success: "&#4CFF00%player% wurde entbannt."
+  unmute_success: "&#4CFF00%player% wurde entmutet."
+  reload_success: "&#4CFF00Konfiguration neu geladen."
+
+  mute_chat_deny: "&#FF0000Du bist gemutet! Restzeit: &e%duration%&7. Grund: %reason%"
+
+  kick_screen: |-
+    &cDu wurdest gekickt!
+    
+    &7Grund: &e%reason%
+    &7Von: &b%admin%
+
+  ban_screen: |-
+    &4Du bist gebannt!
+    
+    &7Dauer: &e%duration%
+    &7Grund: &e%reason%
+    &7Von: &b%admin%
+    
+    &7Entbannungsantrag im Forum/Discord.

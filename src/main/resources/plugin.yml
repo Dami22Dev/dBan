@@ -1,0 +1,101 @@
+name: dBan
+version: 1.1
+main: de.dami22.dBan.DBan
+api-version: '1.21'
+authors: [d-Studios]
+
+commands:
+  kick:
+    description: Kickt einen Spieler
+  ban:
+    description: Bannt einen Spieler (mit Rang-Limit)
+  unban:
+    description: Entbannt einen Spieler
+  mute:
+    description: Mutet einen Spieler (mit Rang-Limit)
+  unmute:
+    description: Entmutet einen Spieler
+  banlist:
+    description: Zeigt alle aktiven Bans
+  mutelist:
+    description: Zeigt alle aktiven Mutes
+  warn:
+    description: Verwarnt einen Spieler
+  warnings:
+    description: Zeigt die Verwarnungen eines Spielers
+  clearwarns:
+    description: Löscht alle Verwarnungen eines Spielers
+  history:
+    description: Zeigt die Strafhistory eines Spielers
+  ipban:
+    description: Bannt eine IP-Adresse
+  ipunban:
+    description: Entbannt eine IP-Adresse
+  dbanreload:
+    description: Lädt die Config neu
+
+permissions:
+  dban.kick:
+    default: op
+  dban.ban:
+    default: op
+  dban.unban:
+    default: op
+  dban.mute:
+    default: op
+  dban.unmute:
+    default: op
+  dban.banlist:
+    default: op
+  dban.mutelist:
+    default: op
+  dban.warn:
+    default: op
+  dban.warnings:
+    default: op
+  dban.clearwarns:
+    default: op
+  dban.history:
+    default: op
+  dban.ipban:
+    default: op
+  dban.reload:
+    default: op
+
+  dban.maxduration.ban.1d:
+    default: false
+    description: Darf maximal 1 Tag bannen
+  dban.maxduration.ban.7d:
+    default: false
+    description: Darf maximal 7 Tage bannen
+  dban.maxduration.ban.14d:
+    default: false
+    description: Darf maximal 14 Tage bannen
+  dban.maxduration.ban.30d:
+    default: false
+    description: Darf maximal 30 Tage bannen
+  dban.maxduration.ban.90d:
+    default: false
+    description: Darf maximal 90 Tage bannen
+  dban.maxduration.ban.permanent:
+    default: op
+    description: Darf permanent bannen (kein Limit)
+
+  dban.maxduration.mute.1d:
+    default: false
+    description: Darf maximal 1 Tag muten
+  dban.maxduration.mute.7d:
+    default: false
+    description: Darf maximal 7 Tage muten
+  dban.maxduration.mute.14d:
+    default: false
+    description: Darf maximal 14 Tage muten
+  dban.maxduration.mute.30d:
+    default: false
+    description: Darf maximal 30 Tage muten
+  dban.maxduration.mute.90d:
+    default: false
+    description: Darf maximal 90 Tage muten
+  dban.maxduration.mute.permanent:
+    default: op
+    description: Darf permanent muten (kein Limit)
